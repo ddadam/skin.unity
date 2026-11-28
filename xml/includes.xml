@@ -1704,6 +1704,9 @@
 		<param name="buttonbar-top" default="70r" />
 		<param name="buttonbar-height" default="0" />
 		<param name="background-visible" default="false" />
+		<param name="pane-color" default="$INFO[Skin.String(color.tertiary)]" />
+		<param name="overlay-visible" default="false" />
+		<param name="overlay-color" default="pane.overlay" />
 		<definition>
 			<control type="group">
 				<centerleft>$PARAM[dialog-centerleft]</centerleft>
@@ -1729,7 +1732,7 @@
 							<right>0</right>
 							<top>0</top>
 							<height>100%</height>
-							<texture background="true" colordiffuse="$INFO[Skin.String(color.tertiary)]">backgrounds/white.png</texture>
+							<texture background="true" colordiffuse="$PARAM[pane-color]">backgrounds/white.png</texture>
 						</control>
 						<!--background image-->
 						<control type="image">
@@ -1740,6 +1743,15 @@
 							<aspectratio>scale</aspectratio>
 							<texture background="true" fallback="special://skin/extras/backgrounds/settings.jpg">$VAR[BackgroundVar]</texture>
 							<visible>$PARAM[background-visible]</visible>
+						</control>
+						<!--dimming over the background image-->
+						<control type="image">
+							<left>$PARAM[sidebar-width]</left>
+							<right>0</right>
+							<top>0</top>
+							<height>100%</height>
+							<texture background="true" colordiffuse="$PARAM[overlay-color]">backgrounds/white.png</texture>
+							<visible>$PARAM[overlay-visible]</visible>
 						</control>
 						<!--side bar-->
 						<control type="image">
