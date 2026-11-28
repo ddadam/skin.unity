@@ -436,6 +436,13 @@
 				<action>ActivateWindow(Weather)</action>
 				<visible>!String.IsEmpty(Weather.Plugin)</visible>
 			</shortcut>
+			<shortcut name="androidapps" label="$LOCALIZE[20244]" icon="DefaultProgram.png" visible="System.Platform.Android">
+				<action>ActivateWindow(Programs,androidapp://sources/apps/,return)</action>
+			</shortcut>
+			<shortcut name="globalsearch" label="$LOCALIZE[31982]" icon="DefaultAddonsSearch.png" visible="System.HasAddon(script.globalsearch)">
+				<action>RunScript(script.globalsearch)</action>
+				<visible>System.HasAddon(script.globalsearch)</visible>
+			</shortcut>
 			<shortcut name="favourites" label="$LOCALIZE[1036]" icon="DefaultFavourites.png">
 				<action>ActivateWindow(favouritesbrowser)</action>
 			</shortcut>
@@ -448,6 +455,184 @@
 			<shortcut name="settings" label="$LOCALIZE[13000]" icon="DefaultShortcut.png">
 				<action>ActivateWindow(Settings)</action>
 			</shortcut>
+		</group>
+
+		<!-- Unity's default submenu items, so deleted ones can be added anywhere -->
+		<group name="unity-defaults" label="$LOCALIZE[31983]" icon="DefaultFolder.png">
+			<group name="unity-pictures" label="$LOCALIZE[1]" icon="DefaultPicture.png">
+				<shortcut name="unity-pictures-addons" label="$LOCALIZE[24001]" icon="DefaultAddonPicture.png">
+					<action>ActivateWindow(Pictures,Addons,return)</action>
+				</shortcut>
+			</group>
+			<group name="unity-radio" label="$LOCALIZE[19021]" icon="DefaultAudio.png">
+				<shortcut name="unity-radio-channels" label="$LOCALIZE[19019]" icon="DefaultAudio.png">
+					<action>ActivateWindow(RadioChannels)</action>
+					<visible>System.HasPVRAddon</visible>
+				</shortcut>
+				<shortcut name="unity-radio-guide" label="$LOCALIZE[22020]" icon="DefaultAudio.png">
+					<action>ActivateWindow(RadioGuide)</action>
+					<visible>System.HasPVRAddon</visible>
+				</shortcut>
+				<shortcut name="unity-radio-recordings" label="$LOCALIZE[19163]" icon="DefaultAudio.png">
+					<action>ActivateWindow(RadioRecordings)</action>
+					<visible>System.HasPVRAddon</visible>
+				</shortcut>
+				<shortcut name="unity-radio-timerrules" label="$LOCALIZE[19138]" icon="DefaultAudio.png">
+					<action>ActivateWindow(RadioTimerRules)</action>
+					<visible>System.HasPVRAddon</visible>
+				</shortcut>
+				<shortcut name="unity-radio-timers" label="$LOCALIZE[19040]" icon="DefaultAudio.png">
+					<action>ActivateWindow(RadioTimers)</action>
+					<visible>System.HasPVRAddon</visible>
+				</shortcut>
+				<shortcut name="unity-radio-search" label="$LOCALIZE[137]" icon="DefaultAudio.png">
+					<action>ActivateWindow(RadioSearch)</action>
+					<visible>System.HasPVRAddon</visible>
+				</shortcut>
+			</group>
+			<group name="unity-livetv" label="$LOCALIZE[19020]" icon="DefaultTVShows.png">
+				<shortcut name="unity-tv-channels" label="$LOCALIZE[19019]" icon="DefaultTVShows.png">
+					<action>ActivateWindow(TVChannels)</action>
+					<visible>System.HasPVRAddon</visible>
+				</shortcut>
+				<shortcut name="unity-tv-guide" label="$LOCALIZE[22020]" icon="DefaultTVShows.png">
+					<action>ActivateWindow(TVGuide)</action>
+					<visible>System.HasPVRAddon</visible>
+				</shortcut>
+				<shortcut name="unity-tv-recordings" label="$LOCALIZE[19163]" icon="DefaultTVShows.png">
+					<action>ActivateWindow(TVRecordings)</action>
+					<visible>System.HasPVRAddon</visible>
+				</shortcut>
+				<shortcut name="unity-tv-timerrules" label="$LOCALIZE[19138]" icon="DefaultTVShows.png">
+					<action>ActivateWindow(TVTimerRules)</action>
+					<visible>System.HasPVRAddon</visible>
+				</shortcut>
+				<shortcut name="unity-tv-timers" label="$LOCALIZE[19040]" icon="DefaultTVShows.png">
+					<action>ActivateWindow(TVTimers)</action>
+					<visible>System.HasPVRAddon</visible>
+				</shortcut>
+				<shortcut name="unity-tv-search" label="$LOCALIZE[137]" icon="DefaultTVShows.png">
+					<action>ActivateWindow(TVSearch)</action>
+					<visible>System.HasPVRAddon</visible>
+				</shortcut>
+			</group>
+			<group name="unity-videos" label="$LOCALIZE[3]" icon="DefaultVideo.png">
+				<shortcut name="unity-videos-movies" label="$LOCALIZE[342]" icon="DefaultMovies.png">
+					<action>ActivateWindow(Videos,videodb://movies/titles/,return)</action>
+					<visible>Library.HasContent(Movies) + Skin.HasSetting(HomeMenuNoMovieButton)</visible>
+				</shortcut>
+				<shortcut name="unity-videos-tvshows" label="$LOCALIZE[20343]" icon="DefaultTVShows.png">
+					<action>ActivateWindow(Videos,videodb://tvshows/titles/,return)</action>
+					<visible>Library.HasContent(TVShows) + Skin.HasSetting(HomeMenuNoTVShowButton)</visible>
+				</shortcut>
+				<shortcut name="unity-videos-musicvideos" label="$LOCALIZE[20389]" icon="DefaultMusicVideos.png">
+					<action>ActivateWindow(Videos,videodb://musicvideos/titles/,return)</action>
+					<visible>Library.HasContent(MusicVideos)</visible>
+				</shortcut>
+				<shortcut name="unity-videos-files" label="$LOCALIZE[744]" icon="DefaultFolder.png">
+					<action>ActivateWindow(Videos,Files,return)</action>
+				</shortcut>
+				<shortcut name="unity-videos-library" label="$LOCALIZE[14022]" icon="DefaultFolder.png">
+					<action>ActivateWindow(Videos,Root)</action>
+					<visible>Library.HasContent(Video)</visible>
+				</shortcut>
+				<shortcut name="unity-videos-addons" label="$LOCALIZE[24001]" icon="DefaultAddonVideo.png">
+					<action>ActivateWindow(Videos,Addons,return)</action>
+				</shortcut>
+			</group>
+			<group name="unity-movies" label="$LOCALIZE[342]" icon="DefaultMovies.png">
+				<shortcut name="unity-movies-recent" label="$LOCALIZE[31328]" icon="DefaultRecentlyAddedMovies.png">
+					<action>ActivateWindow(Videos,videodb://recentlyaddedmovies/,return)</action>
+				</shortcut>
+				<shortcut name="unity-movies-sets" label="$LOCALIZE[20434]" icon="DefaultSets.png">
+					<action>ActivateWindow(Videos,videodb://movies/sets/,return)</action>
+					<visible>Library.HasContent(MovieSets)</visible>
+				</shortcut>
+				<shortcut name="unity-movies-titles" label="$LOCALIZE[369]" icon="DefaultMovieTitle.png">
+					<action>ActivateWindow(Videos,videodb://movies/titles/,return)</action>
+					<visible>Library.HasContent(Movies)</visible>
+				</shortcut>
+				<shortcut name="unity-movies-genres" label="$LOCALIZE[135]" icon="DefaultGenre.png">
+					<action>ActivateWindow(Videos,videodb://movies/genres/,return)</action>
+					<visible>Library.HasContent(Movies)</visible>
+				</shortcut>
+				<shortcut name="unity-movies-years" label="$LOCALIZE[652]" icon="DefaultYear.png">
+					<action>ActivateWindow(Videos,videodb://movies/years/,return)</action>
+					<visible>Library.HasContent(Movies)</visible>
+				</shortcut>
+				<shortcut name="unity-movies-actors" label="$LOCALIZE[344]" icon="DefaultActor.png">
+					<action>ActivateWindow(Videos,videodb://movies/actors/,return)</action>
+					<visible>Library.HasContent(Movies)</visible>
+				</shortcut>
+			</group>
+			<group name="unity-tvshows" label="$LOCALIZE[20343]" icon="DefaultTVShows.png">
+				<shortcut name="unity-tvshows-recent" label="$LOCALIZE[31328]" icon="DefaultRecentlyAddedEpisodes.png">
+					<action>ActivateWindow(Videos,videodb://recentlyaddedepisodes/,return)</action>
+				</shortcut>
+				<shortcut name="unity-tvshows-titles" label="$LOCALIZE[369]" icon="DefaultTVShowTitle.png">
+					<action>ActivateWindow(Videos,videodb://tvshows/titles/,return)</action>
+					<visible>Library.HasContent(TVShows)</visible>
+				</shortcut>
+				<shortcut name="unity-tvshows-genres" label="$LOCALIZE[135]" icon="DefaultGenre.png">
+					<action>ActivateWindow(Videos,videodb://tvshows/genres/,return)</action>
+					<visible>Library.HasContent(TVShows)</visible>
+				</shortcut>
+				<shortcut name="unity-tvshows-years" label="$LOCALIZE[652]" icon="DefaultYear.png">
+					<action>ActivateWindow(Videos,videodb://tvshows/years/,return)</action>
+					<visible>Library.HasContent(TVShows)</visible>
+				</shortcut>
+				<shortcut name="unity-tvshows-actors" label="$LOCALIZE[344]" icon="DefaultActor.png">
+					<action>ActivateWindow(Videos,videodb://tvshows/actors/,return)</action>
+					<visible>Library.HasContent(TVShows)</visible>
+				</shortcut>
+			</group>
+			<group name="unity-music" label="$LOCALIZE[2]" icon="DefaultMusicAlbums.png">
+				<shortcut name="unity-music-artists" label="$LOCALIZE[133]" icon="DefaultMusicArtists.png">
+					<action>ActivateWindow(Music,Artists,return)</action>
+					<visible>Library.HasContent(Music)</visible>
+				</shortcut>
+				<shortcut name="unity-music-albums" label="$LOCALIZE[132]" icon="DefaultMusicAlbums.png">
+					<action>ActivateWindow(Music,Albums,return)</action>
+					<visible>Library.HasContent(Music)</visible>
+				</shortcut>
+				<shortcut name="unity-music-songs" label="$LOCALIZE[134]" icon="DefaultMusicSongs.png">
+					<action>ActivateWindow(Music,Songs,return)</action>
+					<visible>Library.HasContent(Music)</visible>
+				</shortcut>
+				<shortcut name="unity-music-files" label="$LOCALIZE[744]" icon="DefaultFolder.png">
+					<action>ActivateWindow(Music,Files,return)</action>
+				</shortcut>
+				<shortcut name="unity-music-library" label="$LOCALIZE[14022]" icon="DefaultFolder.png">
+					<action>ActivateWindow(Music,Root)</action>
+					<visible>Library.HasContent(Music)</visible>
+				</shortcut>
+				<shortcut name="unity-music-addons" label="$LOCALIZE[24001]" icon="DefaultAddonMusic.png">
+					<action>ActivateWindow(Music,Addons,return)</action>
+				</shortcut>
+			</group>
+			<group name="unity-dvd" label="$LOCALIZE[341]" icon="DefaultDVDFull.png">
+				<shortcut name="unity-dvd-eject" label="$LOCALIZE[13391]" icon="DefaultDVDFull.png">
+					<action>EjectTray()</action>
+				</shortcut>
+			</group>
+			<group name="unity-settings" label="$LOCALIZE[13000]" icon="DefaultShortcut.png">
+				<shortcut name="unity-settings-skin" label="$LOCALIZE[166]" icon="DefaultFolder.png">
+					<action>ActivateWindow(SkinSettings)</action>
+				</shortcut>
+				<shortcut name="unity-settings-filemanager" label="$LOCALIZE[7]" icon="DefaultFolder.png">
+					<action>ActivateWindow(FileManager)</action>
+				</shortcut>
+				<shortcut name="unity-settings-profiles" label="$LOCALIZE[13200]" icon="DefaultShortcut.png">
+					<action>ActivateWindow(Profiles)</action>
+				</shortcut>
+				<shortcut name="unity-settings-systeminfo" label="$LOCALIZE[130]" icon="DefaultShortcut.png">
+					<action>ActivateWindow(SystemInfo)</action>
+				</shortcut>
+				<shortcut name="unity-settings-eventlog" label="$LOCALIZE[14111]" icon="DefaultShortcut.png">
+					<action>ActivateWindow(EventLog,events://,return)</action>
+					<visible>system.getbool(eventlog.enabled)</visible>
+				</shortcut>
+			</group>
 		</group>
 
 		<group name="livetv-group" label="$LOCALIZE[19020]" icon="DefaultTVShows.png" visible="PVR.HasTVChannels">
