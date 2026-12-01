@@ -9,11 +9,12 @@
 [ADDED] Shortcut picker: Android apps (on Android), Global Search (when installed), and a "Default menu items" group with every item from Unity's default submenus
 [NOTE] Skin Shortcuts 3 does not read menus customised with Skin Shortcuts 2, so they start from the default menu. tools/ss2to3.py (on GitHub) converts them: run it on the old script.skinshortcuts addon_data folder and put the resulting skin.unity.userdata.json in that folder
 [ADDED] Track pickers (Kodi 22): codec, channels, HDR, resolution and flags (default, forced, original, hearing/visually impaired) under each audio, subtitle and video track
-[UPDATED] Settings: the background image behind the category descriptions is dimmed with dark grey, so they stay readable with any background
 
 [B]12/01/2026 - 0.21.10[/B]
 [FIXED] Home menu: Movies and TV shows were hidden while their library is empty, and couldn't be brought back; they now always show, as in Estuary (for menus not customised before this version)
+[ADDED] Home screen: while the movie or TV show library is empty, a short note explains how to fill it, and the submenu offers Files instead of empty library views (submenu: for menus not customised before this version)
 [UPDATED] Skin settings are now called "Unity settings", so they aren't mistaken for Kodi's skin choice (Settings > Interface > Skin)
+[UPDATED] Settings: the background image behind the category descriptions is dimmed with dark grey, so they stay readable with any background
 
 [B]11/22/2026 - 0.21.9[/B]
 [FIXED] Event log: focus is lost after choosing a colour

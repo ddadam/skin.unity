@@ -234,6 +234,10 @@ V2_RETIRED_DEFAULTS = {
 }
 
 
+# Default items added after 0.21: a v2 menu lacking one hasn't removed it
+V3_NEW_DEFAULTS = {"movies-files", "tvshows-files"}
+
+
 def diff_item(v2, default, name, position, icons):
     """The Skin Shortcuts 3 user data entry for one item: its changes against the default."""
     entry = {"name": name}
@@ -282,7 +286,7 @@ def convert_menu(v2_items, defaults, names, match, icons):
     for pos, (v2, default, name) in enumerate(matched):
         entries.append(diff_item(v2, default, name, pos if positioned else None, icons))
     data = {"items": entries}
-    removed = [d["name"] for d in unused]
+    removed = [d["name"] for d in unused if d["name"] not in V3_NEW_DEFAULTS]
     if removed:
         data["removed"] = removed
     return data, matched

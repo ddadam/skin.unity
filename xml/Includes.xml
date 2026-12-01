@@ -3177,4 +3177,41 @@
 		<value condition="String.IsEqual(Window.Property(menuname),mainmenu)">$ADDON[script.skinshortcuts 32071]</value>
 		<value>$ADDON[script.skinshortcuts 32072]</value>
 	</variable>
+	<include name="HomeEmptyLibraryHint">
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<top>14%</top>
+			<width>1050</width>
+			<height>250</height>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(name),$PARAM[item]) + !Library.HasContent($PARAM[content]) + String.IsEmpty(Container(9000).ListItem.Property(widgetPath))</visible>
+			<animation effect="fade" time="300" delay="300">Visible</animation>
+			<animation effect="fade" time="150">Hidden</animation>
+			<control type="image">
+				<texture colordiffuse="$INFO[Skin.String(color.tertiary)]">backgrounds/white.png</texture>
+			</control>
+			<control type="image">
+				<width>12</width>
+				<texture colordiffuse="$INFO[Skin.String(color.500)]">backgrounds/white.png</texture>
+			</control>
+			<control type="image">
+				<left>52</left>
+				<top>65</top>
+				<width>120</width>
+				<height>120</height>
+				<aspectratio>keep</aspectratio>
+				<texture colordiffuse="$INFO[Skin.String(color.500)]">$PARAM[icon]</texture>
+			</control>
+			<control type="label">
+				<left>212</left>
+				<top>30</top>
+				<width>800</width>
+				<height>190</height>
+				<aligny>center</aligny>
+				<wrapmultiline>true</wrapmultiline>
+				<font>button</font>
+				<textcolor>$INFO[Skin.String(color.text)]</textcolor>
+				<label>$PARAM[text]</label>
+			</control>
+		</control>
+	</include>
 </includes>

@@ -1078,3 +1078,11 @@ msgstr ""
 msgctxt "#31984"
 msgid "Unity settings"
 msgstr ""
+
+msgctxt "#31985"
+msgid "Your movie library is empty. To fill it, open Files, add the folder with your movies as a source and set its content to \"Movies\". Once Kodi has scanned it, your movies show up here."
+msgstr ""
+
+msgctxt "#31986"
+msgid "Your TV show library is empty. To fill it, open Files, add the folder with your TV shows as a source and set its content to \"TV shows\". Once Kodi has scanned it, your shows show up here."
+msgstr ""

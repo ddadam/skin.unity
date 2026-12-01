@@ -226,11 +226,19 @@
 	</submenu>
 
 	<submenu name="movies" standalone="false">
+		<item name="movies-files">
+			<label>$LOCALIZE[744]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultFolder.png</icon>
+			<action>ActivateWindow(Videos,Files,return)</action>
+			<visible>!Library.HasContent(Movies)</visible>
+		</item>
 		<item name="movies-recent">
 			<label>$LOCALIZE[31328]</label>
 			<label2>$ADDON[script.skinshortcuts 32014]</label2>
 			<icon>DefaultRecentlyAddedMovies.png</icon>
 			<action>ActivateWindow(Videos,videodb://recentlyaddedmovies/,return)</action>
+			<visible>Library.HasContent(Movies)</visible>
 		</item>
 		<item name="movies-sets">
 			<label>$LOCALIZE[20434]</label>
@@ -270,11 +278,19 @@
 	</submenu>
 
 	<submenu name="tvshows" standalone="false">
+		<item name="tvshows-files">
+			<label>$LOCALIZE[744]</label>
+			<label2>$ADDON[script.skinshortcuts 32034]</label2>
+			<icon>DefaultFolder.png</icon>
+			<action>ActivateWindow(Videos,Files,return)</action>
+			<visible>!Library.HasContent(TVShows)</visible>
+		</item>
 		<item name="tvshows-recent">
 			<label>$LOCALIZE[31328]</label>
 			<label2>$ADDON[script.skinshortcuts 32014]</label2>
 			<icon>DefaultRecentlyAddedEpisodes.png</icon>
 			<action>ActivateWindow(Videos,videodb://recentlyaddedepisodes/,return)</action>
+			<visible>Library.HasContent(TVShows)</visible>
 		</item>
 		<item name="tvshows-titles">
 			<label>$LOCALIZE[369]</label>
