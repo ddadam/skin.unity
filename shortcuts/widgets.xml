@@ -9,6 +9,33 @@
 		<path>weather</path>
 	</widget>
 
+	<group name="unity-widgets" label="$LOCALIZE[31987]" icon="DefaultAddonSkin.png">
+		<widget name="movies-inprogress" label="$LOCALIZE[31988]" type="movies" target="videos" icon="DefaultInProgressShows.png" visible="Library.HasContent(Movies)">
+			<path>special://skin/extras/playlists/movies_inprogress.xsp</path>
+		</widget>
+		<widget name="movies-unwatched" label="$LOCALIZE[31990]" type="movies" target="videos" icon="DefaultRecentlyAddedMovies.png" visible="Library.HasContent(Movies)">
+			<path>special://skin/extras/playlists/movies_unwatched.xsp</path>
+		</widget>
+		<widget name="movies-random" label="$LOCALIZE[31989]" type="movies" target="videos" icon="DefaultMovies.png" visible="Library.HasContent(Movies)">
+			<path>special://skin/extras/playlists/movies_random.xsp</path>
+		</widget>
+		<widget name="movies-watched" label="$LOCALIZE[31991]" type="movies" target="videos" icon="DefaultMovieTitle.png" visible="Library.HasContent(Movies)">
+			<path>special://skin/extras/playlists/movies_watched.xsp</path>
+		</widget>
+		<widget name="tvshows-inprogress" label="$LOCALIZE[626]" type="tvshows" target="videos" icon="DefaultInProgressShows.png" visible="Library.HasContent(TVShows)">
+			<path>videodb://inprogresstvshows/</path>
+		</widget>
+		<widget name="tvshows-random" label="$LOCALIZE[31992]" type="tvshows" target="videos" icon="DefaultTVShows.png" visible="Library.HasContent(TVShows)">
+			<path>special://skin/extras/playlists/tvshows_random.xsp</path>
+		</widget>
+		<widget name="albums-random" label="$LOCALIZE[31993]" type="albums" target="music" icon="DefaultMusicAlbums.png" visible="Library.HasContent(Music)">
+			<path>special://skin/extras/playlists/albums_random.xsp</path>
+		</widget>
+		<widget name="albums-recentlyplayed" label="$LOCALIZE[517]" type="albums" target="music" icon="DefaultMusicRecentlyPlayed.png" visible="Library.HasContent(Music)">
+			<path>musicdb://recentlyplayedalbums/</path>
+		</widget>
+	</group>
+
 	<group name="playlists" label="$LOCALIZE[136]" icon="DefaultPlaylist.png" source="playlist">
 		<content source="playlists" target="video" folder="$ADDON[script.skinshortcuts 32004]" />
 		<content source="playlists" target="music" folder="$ADDON[script.skinshortcuts 32005]" />

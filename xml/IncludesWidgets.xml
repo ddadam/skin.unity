@@ -1,5 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
+	<!-- watched tick / resume icon badge and resume progress on widget items, styled like the library views -->
+	<include name="WidgetWatchedState">
+		<param name="focused" default="false" />
+		<param name="visible" default="true" />
+		<definition>
+			<control type="group">
+				<visible>$PARAM[visible]</visible>
+				<control type="group">
+					<left>5</left>
+					<top>5</top>
+					<visible>String.IsEqual(ListItem.Overlay,OverlayWatched.png) | Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+					<control type="image">
+						<width>36</width>
+						<height>36</height>
+						<texture colordiffuse="$INFO[Skin.String(color.500)]">backgrounds/white.png</texture>
+						<visible>!$PARAM[focused]</visible>
+					</control>
+					<control type="image">
+						<width>36</width>
+						<height>36</height>
+						<texture colordiffuse="$INFO[Skin.String(color.tertiary)]">backgrounds/white.png</texture>
+						<visible>$PARAM[focused]</visible>
+					</control>
+					<control type="image">
+						<left>3</left>
+						<top>4</top>
+						<width>30</width>
+						<height>28</height>
+						<aspectratio>keep</aspectratio>
+						<texture colordiffuse="white">$VAR[WidgetWatchedIcon]</texture>
+						<visible>!$PARAM[focused]</visible>
+					</control>
+					<control type="image">
+						<left>3</left>
+						<top>4</top>
+						<width>30</width>
+						<height>28</height>
+						<aspectratio>keep</aspectratio>
+						<texture colordiffuse="$INFO[Skin.String(color.500)]">$VAR[WidgetWatchedIcon]</texture>
+						<visible>$PARAM[focused]</visible>
+					</control>
+				</control>
+				<control type="progress">
+					<left>5</left>
+					<top>$PARAM[bar_top]</top>
+					<width>$PARAM[bar_width]</width>
+					<height>6</height>
+					<texturebg colordiffuse="99000000">backgrounds/white.png</texturebg>
+					<midtexture colordiffuse="$INFO[Skin.String(color.500)]">backgrounds/white.png</midtexture>
+					<info>ListItem.PercentPlayed</info>
+					<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<variable name="WidgetWatchedIcon">
+		<value condition="Integer.IsGreater(ListItem.PercentPlayed,0)">OverlayWatching.png</value>
+		<value>$INFO[ListItem.Overlay]</value>
+	</variable>
 	<include name="WidgetContent">
 		<content target="$PARAM[target]">$PARAM[content]</content>
 	</include>
@@ -487,6 +546,10 @@
 						<aspectratio aligny="center">keep</aspectratio>
 						<texture background="true">$PARAM[artwork]</texture>
 					</control>
+					<include content="WidgetWatchedState">
+						<param name="bar_top" value="231" />
+						<param name="bar_width" value="330" />
+					</include>
 				</itemlayout>
 				<focusedlayout height="242" width="340">
 					<control type="image">
@@ -551,6 +614,18 @@
 						<scroll>true</scroll>
 						<visible>Control.HasFocus($PARAM[list_id])</visible>
 					</control>
+					<include content="WidgetWatchedState">
+						<param name="focused" value="Control.HasFocus($PARAM[list_id])" />
+						<param name="bar_top" value="231" />
+						<param name="bar_width" value="330" />
+						<param name="visible" value="!Control.HasFocus($PARAM[list_id])" />
+					</include>
+					<include content="WidgetWatchedState">
+						<param name="focused" value="Control.HasFocus($PARAM[list_id])" />
+						<param name="bar_top" value="161" />
+						<param name="bar_width" value="330" />
+						<param name="visible" value="Control.HasFocus($PARAM[list_id])" />
+					</include>
 				</focusedlayout>
 				<include content="$PARAM[contentInclude]">
 					<param name="content" value="$PARAM[content]" />
@@ -611,6 +686,10 @@
 						<bordertexture>backgrounds/poster shadow small.png</bordertexture>
 						<bordersize>5</bordersize>
 					</control>
+					<include content="WidgetWatchedState">
+						<param name="bar_top" value="299" />
+						<param name="bar_width" value="200" />
+					</include>
 				</itemlayout>
 				<focusedlayout height="330" width="210">
 					<control type="image">
@@ -656,6 +735,18 @@
 						<scroll>true</scroll>
 						<visible>Control.HasFocus($PARAM[list_id])</visible>
 					</control>
+					<include content="WidgetWatchedState">
+						<param name="focused" value="Control.HasFocus($PARAM[list_id])" />
+						<param name="bar_top" value="299" />
+						<param name="bar_width" value="200" />
+						<param name="visible" value="!Control.HasFocus($PARAM[list_id])" />
+					</include>
+					<include content="WidgetWatchedState">
+						<param name="focused" value="Control.HasFocus($PARAM[list_id])" />
+						<param name="bar_top" value="259" />
+						<param name="bar_width" value="200" />
+						<param name="visible" value="Control.HasFocus($PARAM[list_id])" />
+					</include>
 				</focusedlayout>
 				<include content="$PARAM[contentInclude]">
 					<param name="content" value="$PARAM[content]" />

@@ -1086,3 +1086,31 @@ msgstr ""
 msgctxt "#31986"
 msgid "Your TV show library is empty. To fill it, open Files, add the folder with your TV shows as a source and set its content to \"TV shows\". Once Kodi has scanned it, your shows show up here."
 msgstr ""
+
+msgctxt "#31987"
+msgid "Unity widgets"
+msgstr ""
+
+msgctxt "#31988"
+msgid "In progress movies"
+msgstr ""
+
+msgctxt "#31989"
+msgid "Random movies"
+msgstr ""
+
+msgctxt "#31990"
+msgid "Unwatched movies"
+msgstr ""
+
+msgctxt "#31991"
+msgid "Recently watched movies"
+msgstr ""
+
+msgctxt "#31992"
+msgid "Random TV shows"
+msgstr ""
+
+msgctxt "#31993"
+msgid "Random albums"
+msgstr ""
