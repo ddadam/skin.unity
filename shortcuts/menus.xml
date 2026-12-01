@@ -48,14 +48,12 @@
 			<label2>$ADDON[script.skinshortcuts 32034]</label2>
 			<icon>DefaultMovies.png</icon>
 			<action>ActivateWindow(Videos,videodb://movies/titles/,return)</action>
-			<visible>Library.HasContent(Movies)</visible>
 		</item>
 		<item name="tvshows" submenu="tvshows">
 			<label>$LOCALIZE[20343]</label>
 			<label2>$ADDON[script.skinshortcuts 32034]</label2>
 			<icon>DefaultTVShows.png</icon>
 			<action>ActivateWindow(Videos,videodb://tvshows/titles/,return)</action>
-			<visible>Library.HasContent(TVShows)</visible>
 		</item>
 		<item name="music" submenu="music">
 			<label>$LOCALIZE[2]</label>
@@ -362,7 +360,7 @@
 
 	<submenu name="settings" standalone="false">
 		<item name="settings-skin">
-			<label>$LOCALIZE[166]</label>
+			<label>$LOCALIZE[31984]</label>
 			<label2>$ADDON[script.skinshortcuts 32034]</label2>
 			<icon>DefaultFolder.png</icon>
 			<action>ActivateWindow(SkinSettings)</action>
@@ -616,7 +614,7 @@
 				</shortcut>
 			</group>
 			<group name="unity-settings" label="$LOCALIZE[13000]" icon="DefaultShortcut.png">
-				<shortcut name="unity-settings-skin" label="$LOCALIZE[166]" icon="DefaultFolder.png">
+				<shortcut name="unity-settings-skin" label="$LOCALIZE[31984]" icon="DefaultFolder.png">
 					<action>ActivateWindow(SkinSettings)</action>
 				</shortcut>
 				<shortcut name="unity-settings-filemanager" label="$LOCALIZE[7]" icon="DefaultFolder.png">

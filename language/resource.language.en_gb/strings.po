@@ -282,10 +282,6 @@ msgctxt "#31071"
 msgid "current"
 msgstr ""
 
-msgctxt "#31072"
-msgid "Skin"
-msgstr ""
-
 msgctxt "#31073"
 msgid "Debug options"
 msgstr ""
@@ -1077,4 +1073,8 @@ msgstr ""
 
 msgctxt "#31983"
 msgid "Default menu items"
+msgstr ""
+
+msgctxt "#31984"
+msgid "Unity settings"
 msgstr ""

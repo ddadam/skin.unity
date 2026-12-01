@@ -225,6 +225,15 @@ class Names:
         return name
 
 
+# Values Unity 0.21 gave default items and later changed; a v2 file still holding one carries
+# the old default, not a user's choice
+V2_RETIRED_DEFAULTS = {
+    "movies": {"visible": "Library.HasContent(Movies)"},
+    "tvshows": {"visible": "Library.HasContent(TVShows)"},
+    "settings-skin": {"label": "$LOCALIZE[166]"},
+}
+
+
 def diff_item(v2, default, name, position, icons):
     """The Skin Shortcuts 3 user data entry for one item: its changes against the default."""
     entry = {"name": name}
@@ -239,14 +248,16 @@ def diff_item(v2, default, name, position, icons):
         if visible:
             entry["visible"] = visible
     else:
-        if label != default["label"]:
+        retired = V2_RETIRED_DEFAULTS.get(name, {})
+        if label != default["label"] and label != retired.get("label"):
             entry["label"] = label
         if actions != default["actions"]:
             entry["actions"] = [{"action": a} for a in actions]
         if v2["icon"] and v2["icon"] != default["icon"]:
             entry["icon"] = v2["icon"]
         # v2 stored no visibility where it added its own at build time; the default has that
-        if v2["visible"] and v2["visible"] != default["visible"]:
+        if (v2["visible"] and v2["visible"] != default["visible"]
+                and v2["visible"] != retired.get("visible")):
             entry["visible"] = v2["visible"]
     if v2["disabled"]:
         entry["disabled"] = True

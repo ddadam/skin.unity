@@ -154,7 +154,7 @@
 						<icon></icon>
 					</item>
 					<item>
-						<label>166</label>
+						<label>31984</label>
 						<label2></label2>
 						<onclick>ActivateWindow(SkinSettings)</onclick>
 						<icon></icon>
