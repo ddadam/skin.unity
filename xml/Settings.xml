@@ -155,7 +155,7 @@
 					</item>
 					<item>
 						<label>31984</label>
-						<label2></label2>
+						<label2>31996</label2>
 						<onclick>ActivateWindow(SkinSettings)</onclick>
 						<icon></icon>
 					</item>

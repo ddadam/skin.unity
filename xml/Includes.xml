@@ -3212,4 +3212,10 @@
 			</control>
 		</control>
 	</include>
+	<!-- Skin Settings > General: when the video OSD closes itself (Timers.xml: osdautoclose) -->
+	<variable name="OSDAutoCloseLabel">
+		<value condition="Skin.HasSetting(OSDAutoCloseOff)">$LOCALIZE[351]</value>
+		<value condition="String.IsEmpty(Skin.String(OSDAutoCloseSecs))">5 $LOCALIZE[31995]</value>
+		<value>$INFO[Skin.String(OSDAutoCloseSecs)] $LOCALIZE[31995]</value>
+	</variable>
 </includes>

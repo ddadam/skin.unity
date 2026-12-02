@@ -63,7 +63,7 @@
 				<align>left</align>
 				<aligny>center</aligny>
 				<textcolor>white</textcolor>
-				<label>Unity - $LOCALIZE[5]</label>
+				<label>31984</label>
 			</control>
 			<!--left buttons-->
 			<control type="list" id="9000">
@@ -194,12 +194,23 @@
 						<onclick>Skin.ToggleSetting(StopVideoOnBack)</onclick>
 						<selected>Skin.HasSetting(StopVideoOnBack)</selected>
 					</control>
-					<!--on by default: the stored setting is the opt-out (Timers.xml: osdautoclose)-->
-					<control type="radiobutton" id="116">
+					<!--off = OSDAutoCloseOff (the 0.21 opt-out); otherwise OSDAutoCloseSecs, empty = 5 (Timers.xml: osdautoclose)-->
+					<control type="button" id="116">
 						<width>995</width>
-						<label>31977</label>
-						<onclick>Skin.ToggleSetting(OSDAutoCloseOff)</onclick>
-						<selected>!Skin.HasSetting(OSDAutoCloseOff)</selected>
+						<label>31994</label>
+						<label2>$VAR[OSDAutoCloseLabel]</label2>
+						<onclick condition="Skin.HasSetting(OSDAutoCloseOff)">Skin.SetString(OSDAutoCloseSecs,1)</onclick>
+						<onclick condition="Skin.HasSetting(OSDAutoCloseOff)">Skin.Reset(OSDAutoCloseOff)</onclick>
+						<onclick condition="!Skin.HasSetting(OSDAutoCloseOff) + String.IsEqual(Skin.String(OSDAutoCloseSecs),1)">Skin.SetString(OSDAutoCloseSecs,2)</onclick>
+						<onclick condition="!Skin.HasSetting(OSDAutoCloseOff) + String.IsEqual(Skin.String(OSDAutoCloseSecs),2)">Skin.SetString(OSDAutoCloseSecs,3)</onclick>
+						<onclick condition="!Skin.HasSetting(OSDAutoCloseOff) + String.IsEqual(Skin.String(OSDAutoCloseSecs),3)">Skin.SetString(OSDAutoCloseSecs,4)</onclick>
+						<onclick condition="!Skin.HasSetting(OSDAutoCloseOff) + String.IsEqual(Skin.String(OSDAutoCloseSecs),4)">Skin.SetString(OSDAutoCloseSecs,5)</onclick>
+						<onclick condition="!Skin.HasSetting(OSDAutoCloseOff) + [String.IsEmpty(Skin.String(OSDAutoCloseSecs)) | String.IsEqual(Skin.String(OSDAutoCloseSecs),5)]">Skin.SetString(OSDAutoCloseSecs,7)</onclick>
+						<onclick condition="!Skin.HasSetting(OSDAutoCloseOff) + String.IsEqual(Skin.String(OSDAutoCloseSecs),7)">Skin.SetString(OSDAutoCloseSecs,10)</onclick>
+						<onclick condition="!Skin.HasSetting(OSDAutoCloseOff) + String.IsEqual(Skin.String(OSDAutoCloseSecs),10)">Skin.SetString(OSDAutoCloseSecs,15)</onclick>
+						<onclick condition="!Skin.HasSetting(OSDAutoCloseOff) + String.IsEqual(Skin.String(OSDAutoCloseSecs),15)">Skin.SetString(OSDAutoCloseSecs,20)</onclick>
+						<onclick condition="!Skin.HasSetting(OSDAutoCloseOff) + String.IsEqual(Skin.String(OSDAutoCloseSecs),20)">Skin.SetString(OSDAutoCloseSecs,30)</onclick>
+						<onclick condition="!Skin.HasSetting(OSDAutoCloseOff) + String.IsEqual(Skin.String(OSDAutoCloseSecs),30)">Skin.SetBool(OSDAutoCloseOff)</onclick>
 					</control>
 					<control type="radiobutton" id="110">
 						<width>995</width>
