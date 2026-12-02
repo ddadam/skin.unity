@@ -1062,3 +1062,7 @@ msgstr ""
 msgctxt "#31986"
 msgid "Your TV show library is empty. To fill it, open Files, add the folder with your TV shows as a source and set its content to \"TV shows\". Once Kodi has scanned it, your shows show up here."
 msgstr ""
+
+msgctxt "#31996"
+msgid "[B]CONFIGURE UNITY SETTINGS[/B][CR][CR]Choose the accent colour · Customise the home menu · Set the background[CR]Set playback controls and speed · Set up supporting add-ons"
+msgstr ""

@@ -63,7 +63,7 @@
 				<align>left</align>
 				<aligny>center</aligny>
 				<textcolor>white</textcolor>
-				<label>Unity - $LOCALIZE[5]</label>
+				<label>31984</label>
 			</control>
 			<!--left buttons-->
 			<control type="list" id="9000">
